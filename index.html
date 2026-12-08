@@ -753,6 +753,26 @@ span.soc{opacity:.55}
 .hol td.hol-empty{padding:44px 20px; text-align:center; color:var(--muted); white-space:normal; font-family:var(--f-body)}
 .hol-empty .ic{width:56px; height:56px; margin:0 auto 12px; border-radius:16px; display:grid; place-items:center; background:var(--surface-2); color:var(--gold-text)}
 .hol-empty b{display:block; color:var(--ink); font:800 16px var(--f-head); margin-bottom:4px}
+.hol.hm{min-width:960px}
+.hol.hm th,.hol.hm td{text-align:center; padding:11px 10px; vertical-align:middle}
+.hol.hm thead th{white-space:normal; text-transform:none; letter-spacing:0; font:800 13px var(--f-head); color:var(--ink); vertical-align:bottom; min-width:92px}
+.hol.hm thead th small{display:block; font:600 11px var(--f-body); color:var(--red); margin-top:2px}
+.hol.hm .sym{position:sticky; left:0; z-index:1; background:var(--surface); text-align:left; min-width:150px; box-shadow:1px 0 0 var(--line)}
+.hol.hm thead .sym{background:var(--surface-2); font:700 11.5px var(--f-body); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.hol.hm tbody .sym b{display:block; font:800 14px var(--f-head); color:var(--ink)}
+.hol.hm tbody .sym span{display:block; font:500 12px var(--f-body); color:var(--muted)}
+.hol.hm td.n{color:var(--muted)}
+.cl{display:inline-block; font:700 12px var(--f-num); padding:4px 9px; border-radius:99px; white-space:nowrap}
+.cl.x{background:#FDE7EA; color:#C8102E}
+.cl.e{background:#FFF1CC; color:#7A560C}
+.cl.l{background:#E8E4FA; color:#221164}
+.hol-sum{background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:14px; padding:14px 18px; font-size:14.5px; margin-bottom:16px}
+.hol-sum b{color:var(--ink)}
+.hol-sum ul{margin:0; padding-left:18px; display:grid; gap:4px}
+.hol-legend{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin-top:12px; font-size:13px; color:var(--muted)}
+.hol-legend .cl{margin-right:6px}
+.hol-swipe{display:none; font-size:13px; color:var(--muted); margin:0 0 8px}
+@media (max-width:700px){.hol-swipe:not([hidden]){display:block}}
 .holart{display:flex; justify-content:center; min-width:0}
 .holart svg{width:min(300px,80%); height:auto; filter:drop-shadow(0 18px 26px rgba(120,80,0,.18))}
 @media (max-width:440px){.menu{gap:0}.menu > a, .menu > .dd > button{padding:8px 6px; font-size:13px}}
@@ -1378,12 +1398,15 @@ span.soc{opacity:.55}
 
 <section class="sec">
   <div class="wrap">
-    <div class="bh"><h3 data-i18n="hol_h">Planned market holidays</h3><p data-i18n="hol_p">Closures and shortened trading hours confirmed by WeGolden's Dealing team.</p></div>
-    <div class="notice" role="note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span data-i18n="hol_note">All times are MT5 server time. Schedules can change at short notice, so please check again before you trade.</span></div>
-    <div class="hol-wrap"><table class="hol">
-      <thead><tr><th scope="col" data-i18n="hol_c1">Date</th><th scope="col" data-i18n="hol_c2">Holiday</th><th scope="col" data-i18n="hol_c3">Markets affected</th><th scope="col" data-i18n="hol_c4">Trading hours</th><th scope="col" data-i18n="hol_c5">Status</th></tr></thead>
+    <div class="bh"><h3 data-i18n="hol_h">Planned market holidays</h3><p data-i18n="hol_p">Christmas and New Year 2026 schedule from WeGolden's Dealing team. Days not listed run on normal hours.</p></div>
+    <div class="notice" role="note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span data-i18n="hol_note">All times are MT5 server time (GMT+2); add 6 hours for Malaysia time. Schedules can change at short notice, so please check again before you trade.</span></div>
+    <div class="hol-sum" id="holSum" hidden><ul data-i18n="hol_sum"><li><b>25 Dec and 1 Jan:</b> all markets closed</li><li><b>24 Dec:</b> forex trades as normal, most other markets close early, DAX40 and ESTOXX50 are closed</li><li><b>28 Dec:</b> ASX200 and FTSE100 closed, some indices open late</li><li><b>31 Dec:</b> DAX40 and ESTOXX50 closed, several indices and Brent close early</li></ul></div>
+    <p class="hol-swipe" id="holSwipe" hidden data-i18n="hol_sw">Swipe the table sideways to see all dates →</p>
+    <div class="hol-wrap"><table class="hol" id="holTbl">
+      <thead id="holHead"><tr><th scope="col" data-i18n="hol_c1">Date</th><th scope="col" data-i18n="hol_c2">Holiday</th><th scope="col" data-i18n="hol_c3">Markets affected</th><th scope="col" data-i18n="hol_c4">Trading hours</th><th scope="col" data-i18n="hol_c5">Status</th></tr></thead>
       <tbody id="holBody"><tr><td class="hol-empty" colspan="5"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><b data-i18n="hol_e1">No planned market holidays right now</b><span data-i18n="hol_e2">The WeGolden Malaysia team posts the schedule here before each holiday.</span></td></tr></tbody>
     </table></div>
+    <div class="hol-legend" id="holLegend" hidden><span><span class="cl x" data-i18n="hol_x">Closed</span><span data-i18n="hol_lgx">no pricing all day</span></span><span><span class="cl e"><span data-i18n="hol_e">Closes</span> 20:45</span><span data-i18n="hol_lge">early close at that time</span></span><span><span class="cl l"><span data-i18n="hol_l">Opens</span> 02:15</span><span data-i18n="hol_lgl">late open at that time</span></span><span>– <span data-i18n="hol_lgn">normal hours</span></span></div>
     <div class="grid3" style="margin-top:20px">
       <div class="info"><h4 data-i18n="hol_g1h">Positions stay open</h4><p data-i18n="hol_g1">Open positions are not closed when a market closes for a holiday. Margin requirements still apply.</p></div>
       <div class="info"><h4 data-i18n="hol_g2h">Watch the reopen</h4><p data-i18n="hol_g2">Liquidity is thin around holidays. Spreads can widen and prices can gap when the market reopens.</p></div>
@@ -1523,12 +1546,61 @@ span.soc{opacity:.55}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){setOpen(false);}});
 
   // ---------- page routing: each top-nav item is its own page ----------
-  // ---------- holiday schedule: add rows here ----------
-  // {date:'25 Dec 2026', name:'Christmas Day', markets:'Gold, Forex, Indices', hours:'Closed', status:'closed'}
-  var HOLIDAYS=[];
-  (function(){ var tb=document.getElementById('holBody'); if(!tb||!HOLIDAYS.length) return;
-    tb.innerHTML=HOLIDAYS.map(function(h){ var c=h.status==='closed'?' closed':''; var lbl=h.status==='closed'?'Closed':(h.status==='early'?'Early close':'Changed hours');
-      return '<tr><td class="d">'+h.date+'</td><td>'+h.name+'</td><td>'+h.markets+'</td><td>'+h.hours+'</td><td><span class="st'+c+'">'+lbl+'</span></td></tr>'; }).join(''); })();
+  // ---------- holiday schedule (from WeGolden Dealing) ----------
+  // HOL_DAYS: one entry per date that has a change. iso = the date (YYYY-MM-DD); days already past are hidden automatically.
+  // HOL_ROWS: [symbol, descriptor key or text, codes...] one code per day: N = normal hours, X = closed (pricing off),
+  //   E hh:mm = early close, L hh:mm = late open. All times MT5 server time.
+  var HOL_DAYS=[
+    {iso:'2026-12-23', en:'Wed 23 Dec', ms:'Rab 23 Dis'},
+    {iso:'2026-12-24', en:'Thu 24 Dec', ms:'Kha 24 Dis', nEn:'Christmas Eve', nMs:'Malam Krismas'},
+    {iso:'2026-12-25', en:'Fri 25 Dec', ms:'Jum 25 Dis', nEn:'Christmas Day', nMs:'Hari Krismas'},
+    {iso:'2026-12-28', en:'Mon 28 Dec', ms:'Isn 28 Dis', nEn:'Boxing Day (observed)', nMs:'Boxing Day (ganti)'},
+    {iso:'2026-12-29', en:'Tue 29 Dec', ms:'Sel 29 Dis'},
+    {iso:'2026-12-30', en:'Wed 30 Dec', ms:'Rab 30 Dis'},
+    {iso:'2026-12-31', en:'Thu 31 Dec', ms:'Kha 31 Dis', nEn:"New Year's Eve", nMs:'Malam Tahun Baru'},
+    {iso:'2027-01-01', en:'Fri 1 Jan', ms:'Jum 1 Jan', nEn:"New Year's Day", nMs:'Hari Tahun Baru'}
+  ];
+  var HOL_ROWS=[
+    ['FX','fx',             'N','N','X','N','N','N','N','X'],
+    ['Precious Metals','pm','N','E 20:45','X','N','N','N','N','X'],
+    ['WTI','wti',           'N','E 20:45','X','N','N','N','N','X'],
+    ['BRN','brn',           'N','E 21:00','X','N','N','N','E 22:00','X'],
+    ['US Shares','us',      'N','E 20:00','X','N','N','N','N','X'],
+    ['DJI30','Dow Jones 30','N','E 20:15','X','N','N','N','N','X'],
+    ['SP500','S&amp;P 500', 'N','E 20:15','X','N','N','N','N','X'],
+    ['NQ100','Nasdaq 100',  'N','E 20:15','X','N','N','N','N','X'],
+    ['JP225','Nikkei 225',  'N','E 20:15','X','N','N','N','N','X'],
+    ['HSI50','Hang Seng',   'N','E 06:30','X','L 03:15','N','N','E 06:30','X'],
+    ['ASX200','Australia 200','N','E 05:30','X','X','N','N','E 05:30','X'],
+    ['FTSE100','UK 100',    'N','E 14:50','X','X','L 03:00','N','E 14:50','X'],
+    ['DAX40','Germany 40',  'E 23:00','X','X','L 02:15','N','E 23:00','X','X'],
+    ['ESTOXX50','Euro Stoxx 50','E 23:00','X','X','L 02:15','N','E 23:00','X','X'],
+    ['CAC40','France 40',   'N','E 15:00','X','L 09:00','N','N','E 15:00','X'],
+    ['IBEX35','Spain 35',   'N','E 15:00','X','N','N','N','E 15:00','X']
+  ];
+  var HOL_MS={hol_sym:'Pasaran', hol_x:'Tutup', hol_e:'Tutup awal', hol_l:'Buka',
+    hs_fx:'Forex', hs_pm:'Emas &amp; perak', hs_wti:'Minyak mentah AS', hs_brn:'Minyak mentah Brent', hs_us:'CFD saham AS'};
+  window.HOL_MS=HOL_MS;
+  (function(){
+    var head=document.getElementById('holHead'), tb=document.getElementById('holBody'); if(!head||!tb) return;
+    var d=new Date(), today=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    var idx=[]; HOL_DAYS.forEach(function(x,i){ if(x.iso>=today) idx.push(i); }); if(!idx.length) return;
+    var DESC={fx:'Forex', pm:'Gold &amp; silver', wti:'US crude oil', brn:'Brent crude oil', us:'US stock CFDs'};
+    var h='<tr><th scope="col" class="sym" data-i18n="hol_sym">Market</th>';
+    idx.forEach(function(i){ var x=HOL_DAYS[i]; HOL_MS['hd'+i]=x.ms; h+='<th scope="col"><span data-i18n="hd'+i+'">'+x.en+'</span>';
+      if(x.nEn){ HOL_MS['hn'+i]=x.nMs; h+='<small data-i18n="hn'+i+'">'+x.nEn+'</small>'; } h+='</th>'; });
+    head.innerHTML=h+'</tr>';
+    tb.innerHTML=HOL_ROWS.map(function(r){
+      var ds=DESC[r[1]]?'<span data-i18n="hs_'+r[1]+'">'+DESC[r[1]]+'</span>':'<span>'+r[1]+'</span>';
+      return '<tr><th scope="row" class="sym"><b>'+r[0]+'</b>'+ds+'</th>'+idx.map(function(i){ var c=r[i+2];
+        if(c==='N') return '<td class="n">–</td>';
+        if(c==='X') return '<td><span class="cl x" data-i18n="hol_x">Closed</span></td>';
+        var t=c.slice(2); return c[0]==='E' ? '<td><span class="cl e"><span data-i18n="hol_e">Closes</span> '+t+'</span></td>'
+                                            : '<td><span class="cl l"><span data-i18n="hol_l">Opens</span> '+t+'</span></td>';
+      }).join('')+'</tr>'; }).join('');
+    document.getElementById('holTbl').classList.add('hm');
+    ['holSum','holLegend','holSwipe'].forEach(function(id){ var e=document.getElementById(id); if(e) e.hidden=false; });
+  })();
 
   var views=[].slice.call(document.querySelectorAll('.view'));
   var cardToView={goldflash:'promotion',bonus20:'promotion',bonus100:'promotion',usdt:'promotion',freeswap:'promotion','malaysia-only':'promotion'};
@@ -1592,7 +1664,7 @@ span.soc{opacity:.55}
   dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
 
   var MS={
-    nav_product:"Produk", nav_promo:"Promosi", nav_lic:"Lesen", nav_hol:"Cuti", h_hol:"Jadual dagangan cuti", hol_lead:"Cuti pasaran yang dirancang dan perubahan waktu dagangan di WeGolden MT5, supaya anda boleh merancang dagangan dan posisi lebih awal.", hol_h:"Cuti pasaran yang dirancang", hol_p:"Penutupan dan waktu dagangan dipendekkan yang disahkan oleh pasukan Dealing WeGolden.", hol_note:"Semua waktu ialah waktu pelayan MT5. Jadual boleh berubah dalam masa singkat, jadi sila semak semula sebelum berdagang.", hol_c1:"Tarikh", hol_c2:"Cuti", hol_c3:"Pasaran terjejas", hol_c4:"Waktu dagangan", hol_c5:"Status", hol_e1:"Tiada cuti pasaran yang dirancang buat masa ini", hol_e2:"Pasukan WeGolden Malaysia akan memaparkan jadual di sini sebelum setiap cuti.", hol_g1h:"Posisi kekal terbuka", hol_g1:"Posisi terbuka tidak ditutup apabila pasaran ditutup untuk cuti. Keperluan margin masih terpakai.", hol_g2h:"Berhati-hati semasa dibuka semula", hol_g2:"Kecairan rendah sekitar musim cuti. Spread boleh melebar dan harga boleh jurang apabila pasaran dibuka semula.", hol_g3h:"Pesanan belum selesai", hol_g3:"Pesanan tidak boleh dilaksanakan semasa pasaran ditutup. Semak tahap stop loss dan take profit anda sebelum cuti.",
+    nav_product:"Produk", nav_promo:"Promosi", nav_lic:"Lesen", nav_hol:"Cuti", h_hol:"Jadual dagangan cuti", hol_lead:"Cuti pasaran yang dirancang dan perubahan waktu dagangan di WeGolden MT5, supaya anda boleh merancang dagangan dan posisi lebih awal.", hol_h:"Cuti pasaran yang dirancang", hol_p:"Jadual Krismas dan Tahun Baru 2026 daripada pasukan Dealing WeGolden. Hari yang tidak disenaraikan mengikut waktu biasa.", hol_note:"Semua waktu ialah waktu pelayan MT5 (GMT+2); tambah 6 jam untuk waktu Malaysia. Jadual boleh berubah dalam masa singkat, jadi sila semak semula sebelum berdagang.", hol_sum:"<li><b>25 Dis dan 1 Jan:</b> semua pasaran ditutup</li><li><b>24 Dis:</b> forex seperti biasa, kebanyakan pasaran lain tutup awal, DAX40 dan ESTOXX50 ditutup</li><li><b>28 Dis:</b> ASX200 dan FTSE100 ditutup, sesetengah indeks dibuka lewat</li><li><b>31 Dis:</b> DAX40 dan ESTOXX50 ditutup, beberapa indeks dan Brent tutup awal</li>", hol_sw:"Leret jadual ke tepi untuk melihat semua tarikh →", hol_lgx:"tiada harga sepanjang hari", hol_lge:"tutup awal pada waktu itu", hol_lgl:"dibuka lewat pada waktu itu", hol_lgn:"waktu biasa", hol_c1:"Tarikh", hol_c2:"Cuti", hol_c3:"Pasaran terjejas", hol_c4:"Waktu dagangan", hol_c5:"Status", hol_e1:"Tiada cuti pasaran yang dirancang buat masa ini", hol_e2:"Pasukan WeGolden Malaysia akan memaparkan jadual di sini sebelum setiap cuti.", hol_g1h:"Posisi kekal terbuka", hol_g1:"Posisi terbuka tidak ditutup apabila pasaran ditutup untuk cuti. Keperluan margin masih terpakai.", hol_g2h:"Berhati-hati semasa dibuka semula", hol_g2:"Kecairan rendah sekitar musim cuti. Spread boleh melebar dan harga boleh jurang apabila pasaran dibuka semula.", hol_g3h:"Pesanan belum selesai", hol_g3:"Pesanan tidak boleh dilaksanakan semasa pasaran ditutup. Semak tahap stop loss dan take profit anda sebelum cuti.",
     dd_gf:"tunai $300", dd_b20:"sehingga $2,000", dd_fs:"pada setiap akaun", dd_my:"Promosi Khas Malaysia", dd_my_s:"eksklusif",
     cta_open:"Buka akaun", h1_a:"Love",
     lead:"Trade emas macam pro. Produk, promosi dan lesen untuk pedagang di Malaysia, semua dalam satu halaman.",
@@ -1745,6 +1817,7 @@ span.soc{opacity:.55}
     ft_p:"Love WeGolden Malaysia ialah brosur tempatan pasukan WeGolden di Malaysia.", ft_h:"Hubungi WeGolden Malaysia",
     risk:"Amaran risiko: CFD dan produk berleveraj membawa risiko yang tinggi dan mungkin tidak sesuai untuk semua pelabur. Anda boleh kehilangan lebih daripada deposit awal. Promosi tertakluk kepada terma WeGolden dan boleh diubah atau ditarik balik pada bila-bila masa. Brosur ini ialah ringkasan; terma rasmi di wegolden.com adalah muktamad."
   };
+  if(window.HOL_MS){ for(var hk in HOL_MS) MS[hk]=HOL_MS[hk]; }
   var nodes=[].slice.call(document.querySelectorAll('[data-i18n]'));
   nodes.forEach(function(n){n.dataset.en=n.innerHTML;});
   var bEN=document.getElementById('lang-en'), bMS=document.getElementById('lang-ms');
