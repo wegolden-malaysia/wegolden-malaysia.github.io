@@ -300,6 +300,12 @@ td{font-variant-numeric:tabular-nums}
 .lic .lcard:hover{transform:translateY(-4px); border-color:var(--gold); box-shadow:0 18px 34px -18px rgba(120,90,0,.45)}
 .lic .view{font:800 13px var(--f-head); color:var(--gold-text); margin-top:4px}
 .lic .note{font-size:13px; color:var(--muted); margin-top:auto; padding-top:6px}
+.docs{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+@media (max-width:900px){.docs{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.docs{grid-template-columns:1fr}}
+.doc{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:14px; text-decoration:none; color:var(--ink); font:700 14px var(--f-head); transition:border-color .2s, transform .2s}
+.doc:hover{border-color:var(--gold); transform:translateY(-2px)}
+.doc i{font-style:normal; color:var(--gold-text)}
 .lic-more{margin-top:24px; text-align:center}
 .lic-more a{font:800 15px var(--f-head); text-decoration:none; color:var(--ink); border-bottom:2px solid var(--gold); padding-bottom:2px}
 
@@ -982,7 +988,7 @@ td.ho{background:#FBE3E6; color:#A3122A; font-weight:700}
     <div class="mkgrid">
       <div class="mk gold"><span class="sym">XAU</span><b data-i18n="m_gold">Gold</b><span class="lv">1:500</span><small data-i18n="mk_gs">XAUUSD · silver 1:100</small></div>
       <div class="mk"><span class="sym">FX</span><b>Forex</b><span class="lv" data-i18n="mk_fxl">up to 1:1000</span><small data-i18n="mk_fxs">28+ pairs, from 0.0 pips</small></div>
-      <div class="mk"><span class="sym">IDX</span><b data-i18n="m_idx">Indices</b><span class="lv">1:100</span><small data-i18n="mk_ixs">Global stock indices</small></div>
+      <div class="mk"><span class="sym">IDX</span><b data-i18n="m_idx">Indices</b><span class="lv">1:200</span><small data-i18n="mk_ixs">Global stock indices</small></div>
       <div class="mk"><span class="sym">OIL</span><b data-i18n="m_en">Energies</b><span class="lv">1:100</span><small>WTI · Brent</small></div>
       <div class="mk"><span class="sym">STK</span><b data-i18n="m_st">Stocks</b><span class="lv">1:10</span><small data-i18n="mk_sts">Share CFDs incl. US equities</small></div>
       <div class="mk"><span class="sym">BTC</span><b>Crypto</b><span class="lv">1:10</span><small data-i18n="mk_crs">Major crypto CFDs</small></div>
@@ -1050,7 +1056,7 @@ td.ho{background:#FBE3E6; color:#A3122A; font-weight:700}
       <div class="lr big"><span data-i18n="m_gold">Gold</span><b>1:500</b></div>
       <div class="lr"><span data-i18n="lv_si">Silver</span><b>1:100</b></div>
       <div class="lr"><span data-i18n="m_en">Energies</span><b>1:100</b></div>
-      <div class="lr"><span data-i18n="m_idx">Indices</span><b>1:100</b></div>
+      <div class="lr"><span data-i18n="m_idx">Indices</span><b>1:200</b></div>
       <div class="lr"><span data-i18n="lv_cs">Crypto · Stocks</span><b>1:10</b></div>
       <p class="tbl-note" data-i18n="lv_n">Higher leverage increases both potential profit and loss.</p>
     </div>
@@ -1063,7 +1069,7 @@ td.ho{background:#FBE3E6; color:#A3122A; font-weight:700}
         <tr><th scope="row" data-i18n="m_gold">Gold</th><td class="hi">1:500</td><td data-i18n="lt_fix">Fixed</td></tr>
         <tr><th scope="row" data-i18n="lv_si">Silver</th><td>1:100</td><td data-i18n="lt_fix">Fixed</td></tr>
         <tr><th scope="row" data-i18n="m_en">Energies</th><td>1:100</td><td data-i18n="lt_fix">Fixed</td></tr>
-        <tr><th scope="row" data-i18n="m_idx">Indices</th><td>1:100</td><td data-i18n="lt_fix">Fixed</td></tr>
+        <tr><th scope="row" data-i18n="m_idx">Indices</th><td>1:200</td><td data-i18n="lt_fix">Fixed</td></tr>
         <tr><th scope="row">Crypto</th><td>1:10</td><td data-i18n="lt_fix">Fixed</td></tr>
         <tr><th scope="row" data-i18n="m_st">Stocks</th><td>1:10</td><td data-i18n="lt_fix">Fixed</td></tr>
       </tbody>
@@ -1182,9 +1188,9 @@ td.ho{background:#FBE3E6; color:#A3122A; font-weight:700}
           <div class="top"><h3>GoldFlash</h3><span class="chip" data-i18n="c_2026">From now – 31 Dec 2026</span></div>
           <div class="bignum"><b>$300</b><span data-i18n="gf_s">cash per $1,000 deposit</span></div>
           <ul>
-            <li><span data-i18n="gf_1">Single deposit of $1,000 or more, any account type</span></li>
+            <li><span data-i18n="gf_1">Single deposit of $1,000 or more to an ECN or Fixed Spread account (not Cent)</span></li>
             <li><span data-i18n="gf_2">Trade 18 lots XAUUSD (Fixed Spread) or 30 lots (ECN) within 30 days</span></li>
-            <li><span data-i18n="gf_3">Scales in $1,000 steps: $2,000 → $600 for 36 lots</span></li>
+            <li><span data-i18n="gf_3">Scales in $1,000 steps: $2,000 → $600 for 36 lots (Fixed Spread) or 60 lots (ECN)</span></li>
             <li><span data-i18n="gf_4">Paid as real balance: trade it or withdraw it</span></li>
           </ul>
           <div class="foot"><span data-i18n="gf_f">Trades under 180 sec or ±3 pips, hedges and copy trades do not count. Withdrawals reduce the eligible deposit.</span><a href="https://wegolden.com/goldflash/" target="_blank" rel="noopener" data-i18n="tc">Full T&amp;C</a></div>
@@ -1289,7 +1295,7 @@ td.ho{background:#FBE3E6; color:#A3122A; font-weight:700}
           <div class="info"><h4 data-i18n="gk1h">What counts as a qualifying trade</h4><ul><li data-i18n="gk1a">Opened after your deposit or bonus credit</li><li data-i18n="gk1b">GoldFlash: held 180+ seconds and ±3 pips or more</li><li data-i18n="gk1c">20% Tradable Bonus and 100% Margin Bonus: held 120+ seconds and 3+ pips, using your own funds</li></ul></div>
           <div class="info"><h4 data-i18n="gk2h">What does not count</h4><ul><li data-i18n="gk2a">Copy-trading positions</li><li data-i18n="gk2b">Hedged positions (only one side counts)</li><li data-i18n="gk2c">Cancelled or deleted pending orders</li><li data-i18n="gk2d">Internal transfers, arbitrage, split trades or other bonus abuse</li></ul></div>
           <div class="info"><h4 data-i18n="gk3h">One offer at a time</h4><p data-i18n="gk3">Accounts with an active bonus or another promotion cannot join GoldFlash. USDT Cashback can be combined with the 20% Tradable Bonus or 100% Margin Bonus on the same deposit.</p></div>
-          <div class="info"><h4 data-i18n="gk4h">When a bonus is reduced or cancelled</h4><p data-i18n="gk4">The 20% Tradable Bonus and 100% Margin Bonus work on ECN and Fixed Spread accounts only, not on Cent, Master or copier accounts. Withdrawing or transferring your own funds reduces or cancels the bonus. For the 20% Tradable Bonus, losing part of your own funds in trading can also reduce it. A stop out, negative balance, no trading activity, abusive trading or bonus hunting cancels it. Accounts holding a bonus cannot join copy trading, and bonus volume does not earn IB commission.</p></div>
+          <div class="info"><h4 data-i18n="gk4h">When a bonus is reduced or cancelled</h4><p data-i18n="gk4">The 20% Tradable Bonus and 100% Margin Bonus work on ECN and Fixed Spread accounts only, not on Cent, Master or copier accounts. Withdrawing or transferring your own funds reduces or cancels the bonus. Losing part of your own funds in trading can also reduce it. A stop out, negative balance, no trading activity, abusive trading or bonus hunting cancels it. Accounts holding a bonus cannot join copy trading, and bonus volume does not earn IB commission.</p></div>
         </div>
       </div>
       
@@ -1310,6 +1316,7 @@ td.ho{background:#FBE3E6; color:#A3122A; font-weight:700}
         <button type="button" data-go="l-cards" data-i18n="sn_lic">Licences</button>
         <button type="button" data-go="l-safe" data-i18n="sn_safe">Safety</button>
         <button type="button" data-go="l-story" data-i18n="sn_story">Our journey</button>
+        <button type="button" data-go="l-legal" data-i18n="sn_legal">Legal</button>
       </nav>
     </div>
     <a class="spot" href="https://wegolden.com/licenses/" target="_blank" rel="noopener">
@@ -1370,12 +1377,23 @@ td.ho{background:#FBE3E6; color:#A3122A; font-weight:700}
       <div class="bh"><h3 data-i18n="ad_h">Registered addresses</h3></div>
       <div class="grid2">
         <div class="info addr"><b>WeGolden (Pty) Ltd</b>Unit 8, 29 First Avenue East, Parktown North, Johannesburg, Gauteng 2193, South Africa</div>
-        <div class="info addr"><b>We Golden (PTY) LTD</b>Fomboni, Island of Mohéli, Union of Comoros</div>
+        <div class="info addr"><b>We Golden (PTY) LTD</b>Bonovo Road, Fomboni, Island of Mohéli, Union of Comoros</div>
         <div class="info addr"><b>Diretio Holding Ltd</b><span data-i18n="ad3">Payment agent, Limassol, Cyprus (HE 481457)</span></div>
         <div class="info addr"><b>We Golden MENA Financial Consultancy L.L.C</b><span data-i18n="ad4">Dubai, United Arab Emirates (CR 2912915)</span></div>
       </div>
       <p class="tbl-note" data-i18n="rc_n">WeGolden does not offer services to residents of Vietnam, EEA countries, the USA, Israel, Russia, Japan, Canada, the UAE and some other jurisdictions.</p>
       <p class="lic-more"><a href="https://wegolden.com/licenses/" target="_blank" rel="noopener" data-i18n="lic_more">View full certificates on wegolden.com</a></p>
+    </div>
+  </div>
+</section>
+<section class="sec tint" id="l-legal">
+  <div class="wrap">
+    <div class="bh"><h3 data-i18n="lg_h">Legal documents</h3><p data-i18n="lg_p">WeGolden's official policies. They open on wegolden.com, and the English version prevails.</p></div>
+    <div class="docs"><a class="doc" href="https://wegolden.com/legal-compliance/" target="_blank" rel="noopener"><span>Risk Disclosure</span><i aria-hidden="true">↗</i></a><a class="doc" href="https://wegolden.com/legal-compliance/" target="_blank" rel="noopener"><span>Anti-Money Laundering Policy</span><i aria-hidden="true">↗</i></a><a class="doc" href="https://wegolden.com/legal-compliance/" target="_blank" rel="noopener"><span>Client Agreement</span><i aria-hidden="true">↗</i></a><a class="doc" href="https://wegolden.com/legal-compliance/" target="_blank" rel="noopener"><span>Disclosures and Risk Warning</span><i aria-hidden="true">↗</i></a><a class="doc" href="https://wegolden.com/legal-compliance/" target="_blank" rel="noopener"><span>Privacy Policy</span><i aria-hidden="true">↗</i></a><a class="doc" href="https://wegolden.com/legal-compliance/" target="_blank" rel="noopener"><span>Terms and Policies</span><i aria-hidden="true">↗</i></a><a class="doc" href="https://wegolden.com/legal-compliance/" target="_blank" rel="noopener"><span>IB Agreement</span><i aria-hidden="true">↗</i></a><a class="doc" href="https://wegolden.com/legal-compliance/" target="_blank" rel="noopener"><span>Complaints Handling Policy</span><i aria-hidden="true">↗</i></a></div>
+    <div class="grid3" style="margin-top:20px">
+      <div class="info"><h4 data-i18n="lg1h">Complaints</h4><p data-i18n="lg1">Email your WeGolden Malaysia team at support.malaysia@wegolden.com, use Live Chat (24/7) or the form on wegolden.com. WeGolden acknowledges within 24 business hours, answers simple cases within 5 business days and complex cases within 8 weeks. You can also ask Compliance for an internal review (up to 15 business days).</p></div>
+      <div class="info"><h4 data-i18n="lg2h">Dormant accounts</h4><p data-i18n="lg2">An account with no transactions for 12 months becomes dormant, and WeGolden may apply a charge then and every 6 months after. An account inactive for 30 days with $1 or less may have its funds removed.</p></div>
+      <div class="info"><h4 data-i18n="lg3h">Negative balance protection</h4><p data-i18n="lg3">Offered at WeGolden's discretion and not guaranteed. When offered, it looks at all open trades in the account together and does not cover prohibited trades.</p></div>
     </div>
   </div>
 </section>
@@ -1623,6 +1641,7 @@ td.ho{background:#FBE3E6; color:#A3122A; font-weight:700}
   dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
 
   var MS={
+    lg_h:"Dokumen undang-undang", lg_p:"Polisi rasmi WeGolden. Dibuka di wegolden.com, dan versi Bahasa Inggeris adalah muktamad.", sn_legal:"Undang-undang", lg1h:"Aduan", lg1:"E-mel pasukan WeGolden Malaysia di support.malaysia@wegolden.com, gunakan Live Chat (24/7) atau borang di wegolden.com. WeGolden mengakui penerimaan dalam 24 jam bekerja, menjawab kes mudah dalam 5 hari bekerja dan kes kompleks dalam 8 minggu. Anda juga boleh meminta semakan dalaman oleh Compliance (sehingga 15 hari bekerja).", lg2h:"Akaun dorman", lg2:"Akaun tanpa sebarang transaksi selama 12 bulan menjadi dorman, dan WeGolden boleh mengenakan caj pada masa itu dan setiap 6 bulan selepasnya. Akaun yang tidak aktif selama 30 hari dengan baki $1 atau kurang boleh dikeluarkan dananya.", lg3h:"Perlindungan baki negatif", lg3:"Ditawarkan mengikut budi bicara WeGolden dan tidak dijamin. Jika ditawarkan, ia mengambil kira semua dagangan terbuka dalam akaun bersama-sama dan tidak meliputi dagangan yang dilarang.",
     hd_eb:"Jadual dagangan cuti", hd_h:"Cuti pasaran yang dirancang", hd_lead2:"Waktu dagangan Krismas dan Tahun Baru di WeGolden MT5, Disember 2026 – Januari 2027.", hs1b:"Tutup awal", hs1p:"Emas & perak dan WTI tutup pada 20:45, indeks AS pada 20:15, Brent pada 21:00. Forex berdagang seperti biasa.", hs2b:"Pasaran ditutup", hs2p:"Hari Krismas: tiada harga untuk forex, logam, minyak, indeks atau saham AS.", hs3b:"Kebanyakannya biasa", hs3p:"Emas, forex, WTI dan pasaran AS berdagang seperti biasa; Brent tutup pada 22:00 dan beberapa indeks Eropah serta Asia tutup awal atau kekal ditutup.", hs4p:"Hari Tahun Baru: tiada harga untuk semua simbol.", hd_n2:"Semua waktu ialah waktu pelayan MT5 (GMT+2). Waktu Malaysia 6 jam lebih lewat, cth. 20:45 waktu pelayan = 02:45 pagi esoknya di Kuala Lumpur. Hari yang tidak disenaraikan mengikut waktu biasa.", hd_sym:"Simbol", hd_nh2:"Biasa", hd_off:"Tutup", hd_ec:"Tutup awal", hd_lo:"Buka lewat", hd_note2:"Sumber: Jadual Cuti WeGolden, Disember 2026. Pesanan belum selesai kekal aktif tetapi mungkin dilaksanakan pada harga pembukaan semula; semak margin sebelum memegang posisi semasa pasaran ditutup.", hd_q:"Ada soalan?", hdd0:"Rab 23 Dis", hdd1:"Kha 24 Dis", hdd2:"Jum 25 Dis", hdd3:"Isn 28 Dis", hdd4:"Sel 29 Dis", hdd5:"Rab 30 Dis", hdd6:"Kha 31 Dis", hdd7:"Jum 1 Jan", hds_pm:"Emas & perak", hds_fx:"Forex", hds_wti:"Minyak WTI", hds_brn:"Minyak Brent", hds_us:"Saham AS",
     nav_product:"Produk", nav_promo:"Promosi", nav_lic:"Lesen", nav_hol:"Cuti", h_hol:"Jadual dagangan cuti", hol_lead:"Cuti pasaran yang dirancang dan perubahan waktu dagangan di WeGolden MT5, supaya anda boleh merancang dagangan dan posisi lebih awal.", hol_h:"Cuti pasaran yang dirancang", hol_p:"Jadual Krismas dan Tahun Baru 2026 daripada pasukan Dealing WeGolden. Hari yang tidak disenaraikan mengikut waktu biasa.", hol_note:"Semua waktu ialah waktu pelayan MT5 (GMT+2); tambah 6 jam untuk waktu Malaysia. Jadual boleh berubah dalam masa singkat, jadi sila semak semula sebelum berdagang.", hol_sum:"<li><b>25 Dis dan 1 Jan:</b> semua pasaran ditutup</li><li><b>24 Dis:</b> forex seperti biasa, kebanyakan pasaran lain tutup awal, DAX40 dan ESTOXX50 ditutup</li><li><b>28 Dis:</b> ASX200 dan FTSE100 ditutup, sesetengah indeks dibuka lewat</li><li><b>31 Dis:</b> DAX40 dan ESTOXX50 ditutup, beberapa indeks dan Brent tutup awal</li>", hol_sw:"Leret jadual ke tepi untuk melihat semua tarikh →", hol_lgx:"tiada harga sepanjang hari", hol_lge:"tutup awal pada waktu itu", hol_lgl:"dibuka lewat pada waktu itu", hol_lgn:"waktu biasa", hol_c1:"Tarikh", hol_c2:"Cuti", hol_c3:"Pasaran terjejas", hol_c4:"Waktu dagangan", hol_c5:"Status", hol_e1:"Tiada cuti pasaran yang dirancang buat masa ini", hol_e2:"Pasukan WeGolden Malaysia akan memaparkan jadual di sini sebelum setiap cuti.", hol_g1h:"Posisi kekal terbuka", hol_g1:"Posisi terbuka tidak ditutup apabila pasaran ditutup untuk cuti. Keperluan margin masih terpakai.", hol_g2h:"Berhati-hati semasa dibuka semula", hol_g2:"Kecairan rendah sekitar musim cuti. Spread boleh melebar dan harga boleh jurang apabila pasaran dibuka semula.", hol_g3h:"Pesanan belum selesai", hol_g3:"Pesanan tidak boleh dilaksanakan semasa pasaran ditutup. Semak tahap stop loss dan take profit anda sebelum cuti.",
     dd_gf:"tunai $300", dd_b20:"sehingga $2,000", dd_fs:"pada setiap akaun", dd_my:"Promosi Khas Malaysia", dd_my_s:"eksklusif",
@@ -1639,9 +1658,9 @@ td.ho{background:#FBE3E6; color:#A3122A; font-weight:700}
     eb_promo:"Promosi", h_promo:"Promosi global",
     p_promo:"Promosi global WeGolden yang terbuka kepada pedagang Malaysia. Terma utama diringkaskan; T&S penuh terpakai.",
     c_2026:"Dari sekarang – 31 Dis 2026", c_ongoing:"Berkuat kuasa sekarang",
-    gf_s:"tunai bagi setiap deposit $1,000", gf_1:"Deposit tunggal $1,000 ke atas, semua jenis akaun",
+    gf_s:"tunai bagi setiap deposit $1,000", gf_1:"Deposit tunggal $1,000 ke atas ke akaun ECN atau Fixed Spread (bukan Cent)",
     gf_2:"Dagangkan 18 lot XAUUSD (Fixed Spread) atau 30 lot (ECN) dalam 30 hari",
-    gf_3:"Naik ikut gandaan $1,000: $2,000 → $600 untuk 36 lot", gf_4:"Dibayar sebagai baki sebenar: boleh didagang atau dikeluarkan",
+    gf_3:"Naik ikut gandaan $1,000: $2,000 → $600 untuk 36 lot (Fixed Spread) atau 60 lot (ECN)", gf_4:"Dibayar sebagai baki sebenar: boleh didagang atau dikeluarkan",
     gf_f:"Dagangan bawah 180 saat atau ±3 pip, hedging dan copy trade tidak dikira. Pengeluaran mengurangkan deposit yang layak.", tc:"T&S penuh",
     b20_s:"bonus deposit, sehingga $2,000 setiap klien", dd_usdt:"tunai 1%", soc_n:"Telegram dan YouTube: akan datang", c_usdt:"4 Dis 2026 – 4 Mac 2027", u_s:"rebat tunai atas deposit USDT anda, tiada had", u_1:"Sertai di my.wegolden.com sebelum membuat deposit", u_2:"Deposit 200 USDT atau lebih ke akaun MT5 ECN atau Fixed Spread (leveraj sehingga 1:1000, disahkan sepenuhnya)", u_3:"Tutup 20 dagangan dalam 30 hari, dibuka selepas deposit dan dipegang 120+ saat", u_4:"Dibayar sebagai tunai dalam 5 hari bekerja: bukan bonus, boleh dikeluarkan bila-bila masa", u_f:"Rebat berdasarkan deposit bersih (deposit 5,000, keluar 2,000 → $30). Kumpulan bulanan $10,000, siapa cepat dia dapat. Boleh digabungkan dengan 20% Tradable Bonus atau 100% Margin Bonus. Bukan untuk akaun copy trading, Master Trader atau IB.", cp_u3:"Rebat tunai 1%, tiada had", cp_u4:"ECN atau Fixed Spread; 20 dagangan ditutup dalam 30 hari", cp_u5:"Sertai di my.wegolden.com sebelum deposit", b20_1:"Deposit melebihi $100 ke akaun MT5 ECN atau Fixed Spread (bukan Cent)", dd_b100:"sehingga $5,000", c_now:"Mulai sekarang", b100_s:"bonus deposit, sehingga $5,000 setiap klien", b100_1:"Deposit melebihi $100 ke akaun MT5 ECN atau Fixed Spread (bukan Cent)", b100_2:"Akaun disahkan sepenuhnya, leveraj sehingga 1:1000; hubungi Support dalam 48 jam untuk pengaktifan", b100_3:"Bonus tidak boleh didagangkan: hanya menambah margin, sah selama 3 bulan", b100_4:"Dipindahkan ke baki selepas 80+ dagangan dan volum 40% daripada bonus (cth. bonus $5,000 → 2,000 lot)", b100_f:"Dagangan bawah 120 saat atau 3 pip, hedging, copy trading dan pindahan dalaman tidak dikira. Bukan untuk akaun Master atau penyalin.", b100_ask:"Tanya pasukan WeGolden Malaysia anda", cp_c3b:"Bonus margin 100%, maks $5,000", cp_c4b:"ECN atau Fixed Spread; 80 dagangan + volum 40% daripada bonus untuk dipindahkan ke baki", cp_team:"Melalui pasukan Malaysia anda", cp_now:"Mulai sekarang",
     b20_2:"Akaun disahkan sepenuhnya, leveraj sehingga 1:1000; hubungi Support dalam 48 jam untuk pengaktifan",
@@ -1703,7 +1722,7 @@ td.ho{background:#FBE3E6; color:#A3122A; font-weight:700}
     gk_h:"Perlu tahu", gk1h:"Apa yang dikira sebagai dagangan layak", gk1a:"Dibuka selepas deposit atau bonus dikreditkan", gk1b:"GoldFlash: dipegang 180+ saat dan ±3 pip atau lebih", gk1c:"20% Tradable Bonus dan 100% Margin Bonus: dipegang 120+ saat dan 3+ pip, menggunakan dana sendiri",
     gk2h:"Apa yang tidak dikira", gk2a:"Posisi copy trading", gk2b:"Posisi hedging (hanya satu belah dikira)", gk2c:"Pesanan belum selesai yang dibatalkan atau dipadam", gk2d:"Pindahan dalaman, arbitraj, dagangan dipecahkan atau penyalahgunaan bonus lain",
     gk3h:"Satu tawaran pada satu masa", gk3:"Akaun dengan bonus aktif atau promosi lain tidak boleh menyertai GoldFlash. USDT Cashback boleh digabungkan dengan 20% Tradable Bonus atau 100% Margin Bonus pada deposit yang sama.",
-    gk4h:"Bila bonus dikurangkan atau dibatalkan", gk4:"20% Tradable Bonus dan 100% Margin Bonus hanya untuk akaun ECN dan Fixed Spread, bukan Cent, Master atau akaun penyalin. Mengeluarkan atau memindahkan dana sendiri mengurangkan atau membatalkan bonus. Bagi 20% Tradable Bonus, kerugian sebahagian dana sendiri semasa berdagang juga boleh mengurangkannya. Stop out, baki negatif, tiada aktiviti dagangan, dagangan tidak wajar atau bonus hunting membatalkannya. Akaun yang memegang bonus tidak boleh menyertai copy trading, dan volum bonus tidak layak untuk komisen IB.",
+    gk4h:"Bila bonus dikurangkan atau dibatalkan", gk4:"20% Tradable Bonus dan 100% Margin Bonus hanya untuk akaun ECN dan Fixed Spread, bukan Cent, Master atau akaun penyalin. Mengeluarkan atau memindahkan dana sendiri mengurangkan atau membatalkan bonus. Kerugian sebahagian dana sendiri semasa berdagang juga boleh mengurangkannya. Stop out, baki negatif, tiada aktiviti dagangan, dagangan tidak wajar atau bonus hunting membatalkannya. Akaun yang memegang bonus tidak boleh menyertai copy trading, dan volum bonus tidak layak untuk komisen IB.",
     ib_h:"Untuk rakan kongsi (IB)", ib_p:"Rujuk klien kepada WeGolden dan dapatkan ganjaran tunai selain komisen anda.",
     ib1:"Ganjaran tunai sekali sahaja. Dalam tempoh tetap 6 bulan dari tarikh pendaftaran IB anda diluluskan, capai deposit bersih $88,000 daripada rujukan langsung anda (deposit tolak pengeluaran dan ganjaran yang dibayar), dua bulan deposit bersih positif berturut-turut dan 20 klien langsung yang layak, kesemuanya serentak. Klien layak melengkapkan KYC Tahap 1 (ID, alamat, swafoto), deposit bersih $150+, berdagang 0.5+ lot standard (posisi ditutup dengan pergerakan 3+ pip) dan tidak pernah membuat deposit di bawah kod IB lain. Dibayar selepas tempoh pegangan 60 hari; ganjaran terbatal jika deposit bersih langsung jatuh lebih 50% dalam tempoh itu.",
     ib2k:"Sehingga $1,000 / bulan", ib2:"Ganjaran tunai bulanan apabila anda mencapai ketiga-tiga sasaran dalam bulan yang sama: deposit bersih, volum dan klien baharu yang layak. Satu ganjaran sebulan, pada tahap tertinggi yang dicapai, dibayar dalam 7 hari bekerja selepas hujung bulan.",
